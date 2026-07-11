@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f2937">
+  <title>Control diario de síntomas</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Control diario</h1>
+    <p>Inflamación, piel, fatiga y contexto</p>
+  </div>
+  <button id="installBtn" class="secondary hidden">Instalar</button>
+</header>
+
+<nav>
+  <button class="tab active" data-tab="registro">Registro</button>
+  <button class="tab" data-tab="historial">Historial</button>
+  <button class="tab" data-tab="resumen">Resumen</button>
+</nav>
+
+<main>
+<section id="registro" class="panel active">
+  <form id="entryForm">
+    <div class="card">
+      <h2>Datos generales</h2>
+      <div class="grid two">
+        <label>Fecha
+          <input id="date" type="date" required>
+        </label>
+        <label>Hora
+          <input id="time" type="time">
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Sueño y estado general</h2>
+      <div class="grid two">
+        <label>Horas dormidas
+          <input id="sleepHours" type="number" min="0" max="14" step="0.25">
+        </label>
+        <label>Calidad del sueño (0–10)
+          <input id="sleepQuality" type="range" min="0" max="10" value="5">
+          <output for="sleepQuality">5</output>
+        </label>
+        <label>Fatiga al despertar (0–10)
+          <input id="fatigue" type="range" min="0" max="10" value="0">
+          <output for="fatigue">0</output>
+        </label>
+        <label>Dolor muscular general (0–10)
+          <input id="musclePain" type="range" min="0" max="10" value="0">
+          <output for="musclePain">0</output>
+        </label>
+        <label>Rigidez corporal general (0–10)
+          <input id="bodyStiffness" type="range" min="0" max="10" value="0">
+          <output for="bodyStiffness">0</output>
+        </label>
+        <label>Sensación cardio/respiratoria anormal (0–10)
+          <input id="cardio" type="range" min="0" max="10" value="0">
+          <output for="cardio">0</output>
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Manos y articulaciones</h2>
+      <div class="grid two">
+        <label>Inflamación de manos/dedos (0–10)
+          <input id="handSwelling" type="range" min="0" max="10" value="0">
+          <output for="handSwelling">0</output>
+        </label>
+        <label>Dolor articular en manos (0–10)
+          <input id="handPain" type="range" min="0" max="10" value="0">
+          <output for="handPain">0</output>
+        </label>
+        <label>Capacidad para cerrar la mano (0 normal – 10 imposible)
+          <input id="handClosure" type="range" min="0" max="10" value="0">
+          <output for="handClosure">0</output>
+        </label>
+        <label>Duración de la rigidez matinal
+          <select id="morningStiffness">
+            <option value="0">Ninguna</option>
+            <option value="<15">&lt; 15 min</option>
+            <option value="15-30">15–30 min</option>
+            <option value="30-60">30–60 min</option>
+            <option value=">60">&gt; 60 min</option>
+          </select>
+        </label>
+      </div>
+
+      <h3>Dedos/articulaciones afectadas</h3>
+      <div class="chips" id="jointChips">
+        <label><input type="checkbox" value="Pulgar D">Pulgar D</label>
+        <label><input type="checkbox" value="Índice D">Índice D</label>
+        <label><input type="checkbox" value="Corazón D">Corazón D</label>
+        <label><input type="checkbox" value="Anular D">Anular D</label>
+        <label><input type="checkbox" value="Meñique D">Meñique D</label>
+        <label><input type="checkbox" value="Pulgar I">Pulgar I</label>
+        <label><input type="checkbox" value="Índice I">Índice I</label>
+        <label><input type="checkbox" value="Corazón I">Corazón I</label>
+        <label><input type="checkbox" value="Anular I">Anular I</label>
+        <label><input type="checkbox" value="Meñique I">Meñique I</label>
+        <label><input type="checkbox" value="Muñeca D">Muñeca D</label>
+        <label><input type="checkbox" value="Muñeca I">Muñeca I</label>
+      </div>
+
+      <label>Observaciones de articulaciones
+        <textarea id="jointNotes" rows="3" placeholder="Ej.: PIP del índice derecho, dolor pulsátil, mejora al mover..."></textarea>
+      </label>
+    </div>
+
+    <div class="card">
+      <h2>Piel</h2>
+      <div class="grid two">
+        <label>Descamación palmas (0–3)
+          <select id="peeling">
+            <option value="0">0 — Ninguna</option>
+            <option value="1">1 — Leve</option>
+            <option value="2">2 — Moderada</option>
+            <option value="3">3 — Intensa</option>
+          </select>
+        </label>
+        <label>Picor/escozor (0–10)
+          <input id="itch" type="range" min="0" max="10" value="0">
+          <output for="itch">0</output>
+        </label>
+      </div>
+      <label>Foto opcional de las manos
+        <input id="photo" type="file" accept="image/*" capture="environment">
+      </label>
+      <small>La imagen se comprime y se guarda solo en este dispositivo.</small>
+    </div>
+
+    <div class="card">
+      <h2>Contexto del día anterior</h2>
+      <div class="grid two">
+        <label>Entrenamiento
+          <select id="trainingType">
+            <option value="">Sin registrar</option>
+            <option>Descanso</option>
+            <option>Carrera suave</option>
+            <option>Carrera intensa</option>
+            <option>Trail / desnivel</option>
+            <option>Fuerza</option>
+            <option>Spinning / bici</option>
+            <option>Movilidad / yoga</option>
+            <option>Competición</option>
+            <option>Otro</option>
+          </select>
+        </label>
+        <label>Duración (min)
+          <input id="trainingMinutes" type="number" min="0" max="1440">
+        </label>
+        <label>Esfuerzo percibido (0–10)
+          <input id="rpe" type="range" min="0" max="10" value="0">
+          <output for="rpe">0</output>
+        </label>
+        <label>Estrés (0–10)
+          <input id="stress" type="range" min="0" max="10" value="0">
+          <output for="stress">0</output>
+        </label>
+        <label>Exposición solar aproximada (min)
+          <input id="sunMinutes" type="number" min="0" max="600">
+        </label>
+        <label>Infección / congestión / malestar
+          <select id="infection">
+            <option value="no">No</option>
+            <option value="leve">Leve</option>
+            <option value="moderado">Moderado</option>
+            <option value="intenso">Intenso</option>
+          </select>
+        </label>
+      </div>
+      <label>Medicación y suplementos relevantes
+        <input id="meds" type="text" placeholder="Ej.: Hidroferol, ibuprofeno, antihistamínico...">
+      </label>
+      <label>Notas libres
+        <textarea id="notes" rows="4" placeholder="Cualquier detalle que pueda explicar el día"></textarea>
+      </label>
+    </div>
+
+    <div id="alertBox" class="alert hidden"></div>
+
+    <button type="submit" class="primary">Guardar registro</button>
+    <button type="button" id="resetBtn" class="secondary">Limpiar formulario</button>
+  </form>
+</section>
+
+<section id="historial" class="panel">
+  <div class="toolbar">
+    <input id="searchDate" type="date">
+    <button id="clearFilter" class="secondary">Ver todos</button>
+  </div>
+  <div id="historyList"></div>
+</section>
+
+<section id="resumen" class="panel">
+  <div class="card">
+    <h2>Últimos 30 días</h2>
+    <div id="stats" class="stats"></div>
+  </div>
+  <div class="card">
+    <h2>Evolución</h2>
+    <canvas id="chart" height="220"></canvas>
+    <small>Inflamación de manos y fatiga.</small>
+  </div>
+  <div class="card">
+    <h2>Exportar y seguridad</h2>
+    <div class="actions">
+      <button id="exportCsv" class="secondary">Exportar CSV</button>
+      <button id="exportJson" class="secondary">Copia JSON</button>
+      <label class="fileButton">Importar JSON
+        <input id="importJson" type="file" accept=".json,application/json">
+      </label>
+      <button id="deleteAll" class="danger">Borrar todo</button>
+    </div>
+    <p class="muted">Los datos se guardan localmente en este dispositivo. No se envían a ningún servidor.</p>
+  </div>
+</section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
